@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4b1427">
+
+<title>Our Little Love Story ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --burgundy: #4b1427;
+    --burgundy-light: #702d43;
+    --wine: #8b4058;
+    --cream: #f8eee9;
+    --pink: #e8c2cb;
+    --gold: #d8b77b;
+    --text: #fff4f1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 50% 30%, #762b45 0%, transparent 65%),
+        linear-gradient(145deg, #310b1b, #59182f, #3b1024);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#flower-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-flower {
+    position: absolute;
+    bottom: -50px;
+    opacity: 0;
+    animation: floatFlower linear infinite;
+    filter: drop-shadow(0 0 8px #f2b6c7);
+}
+
+@keyframes floatFlower {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: .5; }
+    85% { opacity: .35; }
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* PAGE SYSTEM */
+
+.page {
+    position: fixed;
+    inset: 0;
+    padding: 75px 20px 25px;
+    display: none;
+    z-index: 1;
+    overflow: hidden;
+    animation: pageEnter .6s ease;
+}
+
+.page.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.center-content {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-height: 100%;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+.main-title,
+.section-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 8vw, 55px);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.main-title i,
+.section-heading i {
+    color: var(--pink);
+    font-weight: 400;
+}
+
+.subtitle,
+.section-heading > p:last-child {
+    font-size: 12px;
+    color: #edcbd3;
+    line-height: 1.8;
+}
+
+.section-heading {
+    text-align: center;
+    padding: 10px 0 20px;
+}
+
+.section-heading h1 {
+    margin: 12px 0;
+    font-size: clamp(30px, 7vw, 44px);
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 13px;
+    border: 1px solid #ffffff35;
+    border-radius: 30px;
+    background: #ffffff12;
+    backdrop-filter: blur(15px);
+}
+
+#music-toggle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #e8c2cb80;
+    background: #762b45;
+    color: white;
+    font-size: 19px;
+}
+
+.music-info {
+    display: flex;
+    flex-direction: column;
+    font-size: 9px;
+    color: #f7dfe5;
+}
+
+.music-bars {
+    height: 12px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.music-bars i {
+    display: block;
+    width: 3px;
+    height: 5px;
+    background: var(--gold);
+    border-radius: 5px;
+}
+
+.music-player.playing .music-bars i {
+    animation: musicWave .5s infinite alternate;
+}
+
+.music-bars i:nth-child(2) { animation-delay: .2s; }
+.music-bars i:nth-child(3) { animation-delay: .4s; }
+.music-bars i:nth-child(4) { animation-delay: .1s; }
+.music-bars i:nth-child(5) { animation-delay: .3s; }
+
+@keyframes musicWave {
+    to { height: 12px; }
+}
+
+/* PIN */
+
+.pin-box {
+    width: min(100%, 300px);
+    padding: 20px;
+    border: 1px solid #ffffff35;
+    border-radius: 20px;
+    background: #ffffff12;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 40px #00000020;
+}
+
+.pin-display {
+    height: 48px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    background: #ffffff15;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    letter-spacing: 12px;
+    font-size: 22px;
+    color: var(--gold);
+}
+
+.pin-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.pin-grid button {
+    height: 45px;
+    border: 1px solid #ffffff25;
+    border-radius: 10px;
+    color: white;
+    background: #ffffff12;
+    font-size: 17px;
+    transition: .2s;
+}
+
+.pin-grid button:active {
+    background: #d8b77b;
+    color: #35101e;
+    transform: scale(.93);
+}
+
+#pin-message {
+    font-size: 11px;
+    color: #f3c9d4;
+}
+
+/* BUTTON */
+
+.primary-btn {
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: 1px solid #f0d1bd80;
+    background: linear-gradient(135deg, #a65a70, #68263f);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 20px #21071345;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #00000035;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* GIFT BOX */
+
+.gift-scene {
+    position: relative;
+    width: 230px;
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gift-glow {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #ffe4a6;
+    filter: blur(35px);
+    opacity: 0;
+    transition: 1.5s;
+}
+
+.gift-box {
+    position: relative;
+    width: 145px;
+    height: 115px;
+    margin-top: 40px;
+    z-index: 2;
+    transition: 1s;
+}
+
+.gift-body {
+    position: absolute;
+    bottom: 0;
+    width: 145px;
+    height: 95px;
+    background: linear-gradient(135deg, #b86d7d, #70253f);
+    border: 2px solid #e9b6a8;
+    border-radius: 5px;
+    box-shadow: 0 15px 30px #17050d50;
+}
+
+.gift-lid {
+    position: absolute;
+    top: -5px;
+    left: -8px;
+    width: 161px;
+    height: 27px;
+    background: linear-gradient(135deg, #e4bd85, #b77e60);
+    border-radius: 5px;
+    z-index: 3;
+    transition: 1s;
+}
+
+.gift-ribbon {
+    position: absolute;
+    width: 20px;
+    height: 100%;
+    background: #e8d2a5;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gift-ribbon.vertical {
+    height: 100%;
+}
+
+.gift-heart {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #f8d6d7;
+    font-size: 32px;
+}
+
+.gift-box.open .gift-lid {
+    transform: translate(-15px, -80px) rotate(-25deg);
+}
+
+.gift-scene.open .gift-glow {
+    opacity: .9;
+    transform: scale(2.4);
+    box-shadow: 0 0 100px 40px #ffe3a4;
+}
+
+.gift-scene.open .gift-box {
+    transform: translateY(-10px);
+}
+
+/* GLASS CARD */
+
+.glass-card {
+    width: 100%;
+    padding: 24px;
+    border: 1px solid #ffffff38;
+    border-radius: 18px;
+    background: #ffffff12;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px #1a07112a;
+    color: #f9e9e9;
+    line-height: 1.9;
+    font-size: 13px;
+}
+
+/* SCROLL PAGES */
+
+.scroll-page {
+    width: 100%;
+    max-width: 700px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+}
+
+.fade-scroll {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px 14px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 9%,
+        black 91%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 9%,
+        black 91%,
+        transparent 100%
+    );
+}
+
+.fade-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.story-card {
+    position: relative;
+    padding: 25px 22px;
+    margin-bottom: 20px;
+    border: 1px solid #ffffff25;
+    border-radius: 18px;
+    background: #ffffff12;
+    backdrop-filter: blur(10px);
+}
+
+.story-number {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.story-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: #f4cbd4;
+    margin: 10px 0 15px;
+}
+
+.story-card p {
+    color: #f4e4e4;
+    font-size: 12px;
+    line-height: 2;
+    text-align: justify;
+}
+
+/* MEMORIES */
+
+.memory-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.memory-item {
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid #ffffff30;
+    background: #ffffff12;
+    text-align: center;
+}
+
+.memory-item img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.memory-item p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    margin-top: 12px;
+    color: #f0cad3;
+}
+
+.wide-memory img {
+    aspect-ratio: 1080 / 302;
+}
+
+/* ANNIVERSARY */
+
+.anniv-popup {
+    width: min(100%, 340px);
+    padding: 30px 20px;
+    border-radius: 20px;
+    border: 1px solid #ffffff45;
+    background: #ffffff17;
+    backdrop-filter: blur(18px);
+    text-align: center;
+    animation: popupEnter .6s ease;
+}
+
+.popup-heart {
+    color: var(--pink);
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.anniv-popup h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+}
+
+.anniv-popup p {
+    font-size: 12px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.anniv-content {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.anniv-content .glass-card {
+    flex: 1;
+    overflow-y: auto;
+    text-align: left;
+    line-height: 2;
+    white-space: pre-wrap;
+    scrollbar-width: none;
+}
+
+.typewriter-text {
+    font-size: 12px;
+}
+
+@keyframes popupEnter {
+    from { opacity: 0; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* MAP */
+
+.map-card {
+    padding: 10px;
+}
+
+.map-card img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+}
+
+.map-message h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--pink);
+    margin-bottom: 10px;
+}
+
+/* LOVE LETTER */
+
+.letter-scroll {
+    width: 100%;
+}
+
+.letter-paper {
+    min-height: 100%;
+    padding: 40px 25px 55px;
+    border-radius: 4px;
+    color: #54313b;
+    background:
+        linear-gradient(90deg, #e9d8c8, #fff4e8, #f1e1d4);
+    box-shadow: 0 12px 30px #15050c55;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 2;
+    text-align: left;
+}
+
+.letter-paper p {
+    margin-bottom: 30px;
+}
+
+.letter-decoration {
+    text-align: center;
+    font-size: 35px;
+    color: #9e4c64;
+    margin-bottom: 25px;
+}
+
+.letter-sign {
+    text-align: right;
+    font-style: italic;
+    color: #9e4c64;
+    padding-top: 25px;
+}
+
+/* BOUQUET */
+
+.bouquet-area {
+    height: 230px;
+    width: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bouquet {
+    position: relative;
+    width: 210px;
+    height: 210px;
+}
+
+.bouquet-flower {
+    position: absolute;
+    font-size: 65px;
+    filter: drop-shadow(0 5px 10px #00000035);
+    animation: flowerSway 3s ease-in-out infinite alternate;
+}
+
+.f1 { left: 15px; top: 45px; }
+.f2 { left: 65px; top: 0; }
+.f3 { right: 5px; top: 40px; }
+.f4 { left: 55px; top: 85px; }
+.f5 { right: 25px; top: 100px; }
+
+@keyframes flowerSway {
+    to { transform: rotate(8deg) translateY(-5px); }
+}
+
+.bouquet-wrap {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 80px;
+    background: linear-gradient(135deg, #d7a2ae, #965064);
+    clip-path: polygon(15% 0, 85% 0, 65% 100%, 35% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    padding-top: 25px;
+}
+
+.flower-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.flower-buttons button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid #ffffff45;
+    background: #ffffff17;
+    font-size: 21px;
+}
+
+.flower-message {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+}
+
+/* REASONS */
+
+.reasons-grid {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 10px 5px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+}
+
+.reason-card {
+    padding: 20px 14px;
+    border-radius: 16px;
+    border: 1px solid #ffffff2e;
+    background: #ffffff12;
+    backdrop-filter: blur(10px);
+}
+
+.reason-card span {
+    font-size: 10px;
+    color: var(--gold);
+}
+
+.reason-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: #f2c6d0;
+    font-size: 19px;
+    margin: 12px 0;
+}
+
+.reason-card p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #f7e7e9;
+}
+
+/* FUTURE JAR */
+
+.jar-container {
+    position: relative;
+    width: 150px;
+    height: 190px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.jar-container.shake {
+    animation: jarShake .5s ease;
+}
+
+@keyframes jarShake {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-12deg); }
+    40% { transform: rotate(12deg); }
+    60% { transform: rotate(-9deg); }
+    80% { transform: rotate(8deg); }
+}
+
+.jar {
+    position: absolute;
+    bottom: 0;
+    width: 150px;
+    height: 165px;
+    border: 3px solid #e7c4ce;
+    border-radius: 30px 30px 23px 23px;
+    background: linear-gradient(135deg, #ffffff22, #ffffff08);
+    backdrop-filter: blur(5px);
+    overflow: hidden;
+}
+
+.jar-lid {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 120px;
+    height: 22px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #d8b77b, #a77752);
+    z-index: 2;
+}
+
+.jar-paper {
+    position: absolute;
+    font-size: 35px;
+    color: #e8b6c4;
+}
+
+.jar-paper:nth-child(1) { top: 25px; left: 20px; }
+.jar-paper:nth-child(2) { top: 70px; right: 20px; }
+.jar-paper:nth-child(3) { top: 105px; left: 30px; }
+
+.jar-heart {
+    position: absolute;
+    top: 55px;
+    left: 58px;
+    font-size: 32px;
+    color: #e4a0b1;
+}
+
+.jar-hint {
+    font-size: 10px;
+    color: #f0cad3;
+}
+
+.jar-message {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+}
+
+/* CLOSING */
+
+.closing-heart {
+    font-size: 65px;
+    color: #f0b4c3;
+    animation: heartBeat 1.5s infinite;
+}
+
+@keyframes heartBeat {
+    50% { transform: scale(1.15); }
+}
+
+.closing-card {
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+.closing-card p {
+    margin-bottom: 18px;
+}
+
+.closing-card h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--pink);
+    margin-top: 25px;
+}
+
+.closing-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    margin-top: 10px;
+}
+
+.closing-footer {
+    font-size: 10px;
+    color: #e8bdc8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .page {
+        padding: 72px 16px 18px;
+    }
+
+    .center-content {
+        gap: 15px;
+    }
+
+    .section-heading {
+        padding-bottom: 10px;
+    }
+
+    .story-card {
+        padding: 20px 17px;
+    }
+
+    .story-card p {
+        font-size: 11px;
+    }
+
+    .letter-paper {
+        padding: 30px 20px 45px;
+        font-size: 17px;
+    }
+
+    .glass-card {
+        padding: 19px;
+    }
+
+    .reasons-grid {
+        gap: 9px;
+    }
+
+    .reason-card {
+        padding: 16px 11px;
+    }
+
+    .music-player {
+        top: 10px;
+        right: 10px;
+    }
+}
+
+/* ================= REVISI DESAIN ================= */
+
+:root {
+    --burgundy: #321724;
+    --burgundy-light: #492033;
+    --wine: #74364f;
+    --cream: #f8eee9;
+    --pink: #e8a9c0;
+    --gold: #d8b77b;
+    --text: #fff4f1;
+}
+html, body { background: #321724; }
+body {
+    background: radial-gradient(ellipse at 50% 35%, #482033 0%, #321724 62%, #2d1522 100%);
+}
+.page { display: none; opacity: 0; transform: translateY(8px); animation: none; }
+.page.active { display: flex; animation: pageFadeIn .48s ease both; }
+.page.is-leaving { display: flex; pointer-events: none; animation: pageFadeOut .42s ease both; }
+@keyframes pageFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pageFadeOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-6px); } }
+/* Backsound tetap aktif, tetapi tombol/player visual dihilangkan. */
+.music-player { display: none !important; }
+/* PIN */
+#page1 .center-content { gap: 17px; }
+#page1 .pin-box { width: min(100%, 320px); background: #ffffff0d; border-color: #e7bdcb50; box-shadow: 0 12px 45px #12070d40; }
+#page1 .main-title { font-size: clamp(36px, 9vw, 54px); }
+/* Scroll: konten keluar dari viewport langsung terpotong, bukan memudar. */
+.fade-scroll, .reasons-grid, .anniv-content .glass-card, .closing-card {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    scroll-behavior: smooth;
+}
+.fade-scroll { overflow-y: auto; overflow-x: hidden; }
+/* Our Story: tiap nomor punya kartu sendiri. */
+.story-card { flex: 0 0 auto; }
+/* Our Memories: kotak hanya membungkus tiap foto/caption, tidak menjadi satu kotak panjang. */
+.memory-scroll { padding: 4px 3px 12px; }
+.memory-item { width: 100%; height: auto; flex: 0 0 auto; padding: 11px; }
+.memory-item img { max-height: none; }
+/* Happy Anniversary: popup berada di bagian atas halaman; surat panjang ke bawah. */
+#page5 .scroll-page { gap: 10px; }
+#page5 .section-heading { padding: 0 0 8px; flex: 0 0 auto; }
+.anniv-popup { align-self: center; margin: 4px auto 0; width: min(100%, 360px); }
+.anniv-content { width: 100%; max-width: 620px; flex: 1; min-height: 0; }
+.anniv-content .glass-card { min-height: 0; height: 100%; padding: 28px 24px; overflow-y: auto; text-align: left; white-space: pre-wrap; }
+.typewriter-text { white-space: pre-wrap; }
+/* Love Letter: satu kertas panjang yang bisa discroll. */
+#page7 .letter-scroll { width: 100%; max-width: 620px; }
+.letter-paper { min-height: max-content; }
+/* Digital Bouquet mengikuti ilustrasi referensi: bunga lepas di atas, vas pink di bawah. */
+#page8 .center-content { gap: 12px; }
+#page8 .subtitle { margin-top: -4px; }
+.bouquet-area {
+    position: relative; width: min(100%, 420px); height: clamp(350px, 48vh, 440px);
+    display: block; overflow: visible; margin: 0 auto;
+}
+.bouquet-floating { position: absolute; inset: 0 0 34% 0; pointer-events: none; }
+.floating-bouquet-flower {
+    position: absolute; display: block; padding: 0; border: 0; background: transparent;
+    font-size: clamp(27px, 7vw, 39px); line-height: 1; pointer-events: auto;
+    filter: drop-shadow(0 3px 5px #12071165);
+    animation: bouquetFloat var(--duration, 4.6s) ease-in-out var(--delay, 0s) infinite alternate;
+    transition: transform .25s ease, filter .25s ease;
+}
+.floating-bouquet-flower:active { transform: scale(1.25); filter: drop-shadow(0 0 12px #ffd7e6); }
+@keyframes bouquetFloat {
+    from { transform: translate3d(0, 0, 0) rotate(-5deg); }
+    to { transform: translate3d(8px, -15px, 0) rotate(7deg); }
+}
+.bouquet-vase-art {
+    position: absolute; width: 180px; height: 205px; left: 50%; bottom: 3px;
+    transform: translateX(-50%);
+}
+.vase-stem {
+    position: absolute; bottom: 92px; left: 50%; width: 5px; height: 128px;
+    background: #8bb58d; border-radius: 10px; transform-origin: bottom center; z-index: 1;
+}
+.vase-stem.left { transform: rotate(-25deg); height: 108px; }
+.vase-stem.center { transform: rotate(0); height: 137px; }
+.vase-stem.right { transform: rotate(25deg); height: 108px; }
+.vase-bloom { position: absolute; z-index: 2; font-size: 37px; top: 0; left: 50%; transform: translateX(-50%); }
+.vase-bloom.left { top: 43px; left: 24%; }
+.vase-bloom.right { top: 43px; left: 76%; }
+.vase-body {
+    position: absolute; z-index: 3; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 132px; height: 100px; border-radius: 18px 18px 48px 48px;
+    background: linear-gradient(180deg, #f0a9c8 0%, #e78db4 55%, #d979a6 100%);
+    box-shadow: inset 0 6px 0 #ffd1e2a0, 0 12px 25px #17081255;
+    clip-path: polygon(5% 0, 95% 0, 85% 88%, 72% 100%, 28% 100%, 15% 88%);
+}
+.vase-rim {
+    position: absolute; z-index: 4; bottom: 82px; left: 50%; transform: translateX(-50%);
+    width: 146px; height: 34px; border-radius: 50%;
+    background: linear-gradient(180deg, #f8c2d9, #e997bd);
+    box-shadow: 0 4px 8px #29101d40;
+}
+.flower-message { max-width: 420px; min-height: 55px; transition: opacity .25s ease; }
+.jar-hint { text-align: center; }
+/* Popup dan tombol tidak ikut muncul pada halaman selain Anniversary. */
+.anniv-popup, .anniv-content { display: flex; }
+.anniv-content.hidden, .anniv-popup.hidden { display: none !important; }
+@media (max-width: 480px) {
+    .page { padding: 68px 16px 16px; }
+    #page5 .page { padding-top: 68px; }
+    .anniv-popup { padding: 24px 18px; }
+    .anniv-content .glass-card { padding: 22px 18px; }
+    .bouquet-area { height: 365px; }
+    .floating-bouquet-flower { font-size: 32px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="flower-background"></div>
+
+<!-- BACKSOUND: otomatis dicoba setelah PIN benar -->
+<audio id="bg-music" loop preload="auto">
+    <source src="assets/music/song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 : SECRET PIN -->
+<section class="page active" id="page1">
+
+    <div class="center-content">
+
+        <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+
+        <h1 class="main-title">Our Secret Place</h1>
+
+        <p class="subtitle">Before you enter, tell me our little secret ♡</p>
+
+        <div class="pin-box">
+            <div class="pin-display" id="pin-display">••••••</div>
+
+            <div class="pin-grid">
+                <button onclick="addPin('1')">1</button>
+                <button onclick="addPin('2')">2</button>
+                <button onclick="addPin('3')">3</button>
+                <button onclick="addPin('4')">4</button>
+                <button onclick="addPin('5')">5</button>
+                <button onclick="addPin('6')">6</button>
+                <button onclick="addPin('7')">7</button>
+                <button onclick="addPin('8')">8</button>
+                <button onclick="addPin('9')">9</button>
+                <button onclick="clearPin()">⌫</button>
+                <button onclick="addPin('0')">0</button>
+                <button onclick="checkPin()">♡</button>
+            </div>
+        </div>
+
+        <p id="pin-message">Only you know the answer...</p>
+
+    </div>
+</section>
+
+
+<!-- PAGE 2 : OPEN GIFT -->
+<section class="page" id="page2">
+
+    <div class="center-content">
+
+        <p class="eyebrow">A SPECIAL SURPRISE</p>
+
+        <h1 class="main-title">Something for you</h1>
+
+        <p class="subtitle">I have prepared a little surprise, just for you.</p>
+
+        <div class="gift-scene" id="gift-scene">
+
+            <div class="gift-glow"></div>
+
+            <div class="gift-box" id="gift-box">
+
+                <div class="gift-lid">
+                    <div class="gift-ribbon"></div>
+                </div>
+
+                <div class="gift-body">
+                    <div class="gift-ribbon vertical"></div>
+                    <div class="gift-heart">♡</div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="primary-btn" id="open-gift">
+            Open your gift ♡
+        </button>
+
+        <button class="primary-btn hidden" id="gift-next" onclick="goToPage(3)">
+            Continue our story →
+        </button>
+
+    </div>
+</section>
+
+
+<!-- PAGE 3 : OUR STORY -->
+<section class="page" id="page3">
+
+    <div class="scroll-page">
+
+        <div class="section-heading">
+            <p class="eyebrow">CHAPTER ONE</p>
+            <h1>Little Story, <i>Big Feelings</i></h1>
+            <p>Every little moment brought us here ♡</p>
+        </div>
+
+        <div class="story-scroll fade-scroll" id="story-scroll">
+
+            <article class="story-card">
+                <span class="story-number">01</span>
+                <h2>When We First Met</h2>
+                <p>
+                Awalnya kita ketemuu di roblox, di kenalin sma seseorang yg ga pernah kita sangka bakall jadi awal dari cerita kitaa.
+                dari situu kita mulai lanjut ngibrol lewat discord, tiktok, instagram, sampee akhirnya tukeraan no whatsapp.
+                lucuuu banget kalaau di inget² laagi, dari yang awalnya cuma kenal dari game, ternyta bisa sampe sejauh ini.
+                </p>
+            </article>
+
+            <article class="story-card">
+                <span class="story-number">02</span>
+                <h2>Our First Conversation</h2>
+                <p>
+                Kalau inget obrolaan pertmaa kitaa, lucuu banget jir, awalnya bahas game, mauu main roblox mao apa, terus akhirnya tukeran discord.
+                nah dari discord inii kita mulai ngobrol lebih banyak lagi, bahkan baru sehari kenal aku udah cerita panjang lebar tentang masa laluu akuu.
+                terus keren nya kamu mau dengerin cerita aku anjir dari awal sampe akhir.
+                ntah kenapa dari awal deket aku udh ngerasa nyaman buat cerita banyak ke kamu, pdahak waktu itu kita baru kenal.
+                </p>
+            </article>
+
+            <article class="story-card">
+                <span class="story-number">03</span>
+                <h2>The Moment We Became Us</h2>
+                <p>
+                After beberapa minggu kenal, makin deket, dan hampir setiap hari komunikasi, aku mulai sadar kalau ternyata aku punya perasaan smaa kmu.
+                tapi waktu itu aku masi ragu buat ngomong ke kamuu, smpe akhirnya akuu cerita lagi tentang masa lalu aku, terus dari obrolan itu kita malah bahas tentang panggilan "seng".
+                long story short, kamu akhirnya bilang kalau kamu baper sma aku, dari situ kita mulai sma2 jujur tentang perasaan kita masing², teruuss akhirnya kamu ngungkapin perasaan kamu ke aku.
+                and here we are, officially becoming us.
+                </p>
+            </article>
+
+            <article class="story-card">
+                <span class="story-number">04</span>
+                <h2>Our Favorite Memories</h2>
+                <p>
+                Kalah ditanyaa apa kenangan favorite akuu selama sma kmu, kayanyaa aku ga bisaa cuman nyebutin satu.
+                karna hampir semua hari aku yang ada kamunya selalu punga cerita sendiri buat aku.
+                walaupun kita LDR dan belum bisa selalu ada di tempat yg sma, semua hal yang kita lakuin tetep punya makna tersendiri.
+                ntah itu telpon sampe lupa waktu, VC ngobrolin hal random, saling cerita tentang hari masing², atau sekedar nemenin satu sma lain.
+                mungkin buat orang lain itu hal biasa, tapi buat aku semuanya punya tempat tersendiri.
+                and honestly, im happy to have you in my days.
+                </p>
+            </article>
+
+            <article class="story-card">
+                <span class="story-number">05</span>
+                <h2>Things I Love About You</h2>
+                <p>
+                Ada banyak hal dari kamu yang bikin aku nyaman dan semakin suka sma kmu.
+                aku suka cara kamu memperlakukan aku, dan gimana kamu selalu bisa bikin aku ngerasa di perhatiin, dan ngerasa aman.
+                kamu dewasa, bisa mengayomi aku, dan selalu berusaha bimbing aku jadi pribadi yang lebih baik.
+                hal² kecil tentang aku pun ga luput dari perhatian kamu.
+                cara kamu memperlakukan aku, perhatian² sederhana yang kmu kasih, semuanya punya arti tersendiri buat aku.
+                mungkin keliatan nya sederhana, tapi justru dari hal² itu aku makin jatuh hati sama kamu.
+                sometimes i wonder how lucky i am ti have met you, im guneinely grateful that i got to know you and be the person you call yours.
+                </p>
+            </article>
+
+        </div>
+
+        <button class="primary-btn" onclick="goToPage(4)">Continue →</button>
+
+    </div>
+</section>
+
+
+<!-- PAGE 4 : OUR MEMORIES -->
+<section class="page" id="page4">
+
+    <div class="scroll-page">
+
+        <div class="section-heading">
+            <p class="eyebrow">OUR LITTLE COLLECTION</p>
+            <h1>Our <i>Memories</i></h1>
+            <p>Six little pieces of forever ♡</p>
+        </div>
+
+        <div class="memory-scroll fade-scroll" id="memory-scroll">
+
+            <div class="memory-item">
+                <img src="assets/images/memory-1.jpg" alt="Memory 1">
+                <p>One of my favorite moments ♡</p>
+            </div>
+
+            <div class="memory-item">
+                <img src="assets/images/memory-2.jpg" alt="Memory 2">
+                <p>A little moment with you</p>
+            </div>
+
+            <div class="memory-item">
+                <img src="assets/images/memory-3.jpg" alt="Memory 3">
+                <p>My favorite person</p>
+            </div>
+
+            <div class="memory-item">
+                <img src="assets/images/memory-4.jpg" alt="Memory 4">
+                <p>Another beautiful memory</p>
+            </div>
+
+            <div class="memory-item wide-memory">
+                <img src="assets/images/memory-5.jpg" alt="Memory 5">
+                <p>Every moment is worth keeping</p>
+            </div>
+
+            <div class="memory-item wide-memory">
+                <img src="assets/images/memory-6.jpg" alt="Memory 6">
+                <p>And I would choose you again</p>
+            </div>
+
+        </div>
+
+        <button class="primary-btn" onclick="goToPage(5)">Continue →</button>
+
+    </div>
+</section>
+
+
+<!-- PAGE 5 : HAPPY ANNIVERSARY -->
+<section class="page" id="page5">
+
+    <div class="scroll-page">
+
+        <div class="section-heading">
+            <p class="eyebrow">A DAY TO REMEMBER</p>
+            <h1>Happy <i>Anniversary</i></h1>
+        </div>
+
+        <div class="anniv-popup" id="anniv-popup">
+            <div class="popup-heart">♡</div>
+            <h2>A little message for you</h2>
+            <p>Are you ready to read something from my heart?</p>
+            <button class="primary-btn" id="continue-anniv">Continue ♡</button>
+        </div>
+
+        <div class="anniv-content hidden" id="anniv-content">
+            <div class="glass-card">
+                <p id="anniv-text" class="typewriter-text"></p>
+            </div>
+
+            <button class="primary-btn hidden" id="anniv-next" onclick="goToPage(6)">
+                Next chapter →
+            </button>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PAGE 6 : MAP -->
+<section class="page" id="page6">
+
+    <div class="center-content">
+
+        <p class="eyebrow">SOMEWHERE IN OUR STORY</p>
+
+        <h1 class="main-title">Our Little <i>Place</i></h1>
+
+        <div class="glass-card map-card">
+            <img src="assets/images/map.jpg" alt="Our special map">
+        </div>
+
+        <div class="glass-card map-message">
+            <h2>Even miles apart...</h2>
+            <p>
+                Mungkin jarak memisahkan langkah kita,
+                tapi tidak pernah bisa memisahkan dua hati
+                yang sama-sama ingin menuju tempat yang sama.
+                <br><br>
+                Someday, I hope we can stand together
+                in every place we've only dreamed of.
+                ♡
+            </p>
+        </div>
+
+        <button class="primary-btn" onclick="goToPage(7)">Continue →</button>
+
+    </div>
+</section>
+
+
+<!-- PAGE 7 : LOVE LETTER -->
+<section class="page" id="page7">
+
+    <div class="scroll-page">
+
+        <div class="section-heading">
+            <p class="eyebrow">WORDS FROM MY HEART</p>
+            <h1>Love <i>Letters</i></h1>
+            <p>A little piece of my heart for you</p>
+        </div>
+
+        <div class="letter-scroll fade-scroll" id="letter-scroll">
+
+            <div class="letter-paper">
+
+                <div class="letter-decoration">♡</div>
+
+                <p>
+                dari jarak yang paling jauh, doaku terus berulang untukmu,
+                untuk keselamatanmu, kesehatanmu dan kebaikanmu,
+                setiap saat, setiap waktu, selalu.
+                </p>
+
+                <p>
+                CINTA SEJATI bukan tentang siapa yang pertama,
+                tetapi siapa yang paling tepat untuk masa depan :)
+                </p>
+
+                <p>
+                bahkan jika besok aku harus jatuh cinta lagi dari awal.
+                <br>
+                aku akan tetap mencari bayanganmu di antara jutaan jiwa di bumi ini.
+                </p>
+
+                <p>
+                bahkan jika besok aku harus jatuh cinta lagi dari awal.
+                <br>
+                aku akan tetap mencari bayanganmu di antara jutaan jiwa di bumi ini.
+                </p>
+
+                <p>
+                Aku akan memeluk segalamu dengan dua tangan kecilku,
+                bahkan ketika yang kumiliki tinggal itu
+                </p>
+
+                <p>
+                meskipun pandangku rabun menggelut,
+                kau adalah satu yang selalu jelas kulihat hadirnya
+                </p>
+
+                <p>
+                jika mencintaimu berarti memilihmu berulang kali
+                maka aku akan terus memilihmu, bukan kerana aku harus melakukannya
+                tapi kerana aku benar - benar menginginkanmu.
+                </p>
+
+                <p>
+                Dan jika pun reinkarnasi benar adanya,
+                ribuan kali akan tetap kamu yang aku pilih
+                </p>
+
+                <div class="letter-sign">With all my love, ♡</div>
+
+            </div>
+
+        </div>
+
+        <button class="primary-btn" onclick="goToPage(8)">Continue →</button>
+
+    </div>
+</section>
+
+
+<!-- PAGE 8 : DIGITAL BOUQUET -->
+<section class="page" id="page8">
+    <div class="center-content">
+        <p class="eyebrow">MY FIRST GIFT</p>
+        <h1 class="main-title">Digital <i>Bouquet</i></h1>
+        <p class="subtitle">Setiap bunga menyimpan pesan kecil untukmu</p>
+
+        <div class="bouquet-area">
+            <div class="bouquet-floating" aria-label="Bunga-bunga yang melayang">
+                <button class="floating-bouquet-flower" style="left:5%;top:9%;--delay:-.5s" onclick="flowerMessage(0)" aria-label="Tulip">🌷</button>
+                <button class="floating-bouquet-flower" style="left:42%;top:1%;--delay:-1.7s" onclick="flowerMessage(1)" aria-label="Mawar merah">🌹</button>
+                <button class="floating-bouquet-flower" style="right:7%;top:11%;--delay:-2.1s" onclick="flowerMessage(2)" aria-label="Bunga matahari">🌼</button>
+                <button class="floating-bouquet-flower" style="left:22%;top:28%;--delay:-1s" onclick="flowerMessage(3)" aria-label="Bunga pink">🌸</button>
+                <button class="floating-bouquet-flower" style="right:27%;top:24%;--delay:-2.8s" onclick="flowerMessage(4)" aria-label="Buket kecil">💐</button>
+                <button class="floating-bouquet-flower" style="left:0%;top:50%;--delay:-.8s" onclick="flowerMessage(5)" aria-label="Bunga merah">🌺</button>
+                <button class="floating-bouquet-flower" style="left:43%;top:48%;--delay:-2.5s" onclick="flowerMessage(6)" aria-label="Sakura">🌸</button>
+                <button class="floating-bouquet-flower" style="right:3%;top:51%;--delay:-1.4s" onclick="flowerMessage(7)" aria-label="Tulip pink">🌷</button>
+                <button class="floating-bouquet-flower" style="left:13%;top:76%;--delay:-3s" onclick="flowerMessage(0)" aria-label="Daisy">🌼</button>
+                <button class="floating-bouquet-flower" style="right:15%;top:76%;--delay:-1.9s" onclick="flowerMessage(4)" aria-label="Pink blossom">🌸</button>
+            </div>
+
+            <div class="bouquet-vase-art" aria-label="Buket tiga bunga dalam vas pink">
+                <div class="vase-stem left"></div>
+                <div class="vase-stem center"></div>
+                <div class="vase-stem right"></div>
+                <div class="vase-bloom left">🌻</div>
+                <div class="vase-bloom">🌸</div>
+                <div class="vase-bloom right">🌼</div>
+                <div class="vase-body"></div>
+                <div class="vase-rim"></div>
+            </div>
+        </div>
+
+        <p class="jar-hint">Ketuk salah satu bunga untuk membaca pesannya 🌷</p>
+        <div class="glass-card flower-message" id="flower-message">Tap a flower to open a little message ♡</div>
+        <button class="primary-btn" onclick="goToPage(9)">Continue →</button>
+    </div>
+</section>
+
+
+<!-- PAGE 9 : REASONS -->
+<section class="page" id="page9">
+
+    <div class="scroll-page">
+
+        <div class="section-heading">
+            <p class="eyebrow">A THOUSAND LITTLE REASONS</p>
+            <h1>Reasons <i>I Love You</i></h1>
+            <p>And these are just a few of them...</p>
+        </div>
+
+        <div class="reasons-grid">
+
+            <div class="reason-card">
+                <span>01 ♡</span>
+                <h3>Your Smile</h3>
+                <p>Karena senyummu selalu punya cara untuk membuat hariku lebih indah.</p>
+            </div>
+
+            <div class="reason-card">
+                <span>02 ♡</span>
+                <h3>Your Heart</h3>
+                <p>Karena hatimu adalah salah satu tempat ternyaman yang pernah aku temukan.</p>
+            </div>
+
+            <div class="reason-card">
+                <span>03 ♡</span>
+                <h3>Your Attention</h3>
+                <p>Hal-hal kecil yang kamu lakukan selalu berhasil membuatku merasa dicintai.</p>
+            </div>
+
+            <div class="reason-card">
+                <span>04 ♡</span>
+                <h3>Your Patience</h3>
+                <p>Terima kasih sudah bersabar menghadapi segala sisi diriku.</p>
+            </div>
+
+            <div class="reason-card">
+                <span>05 ♡</span>
+                <h3>Your Presence</h3>
+                <p>Jauh atau dekat, kehadiranmu selalu berarti untukku.</p>
+            </div>
+
+            <div class="reason-card">
+                <span>06 ♡</span>
+                <h3>Simply You</h3>
+                <p>Karena aku tidak membutuhkan alasan untuk terus jatuh cinta pada dirimu.</p>
+            </div>
+
+        </div>
+
+        <button class="primary-btn" onclick="goToPage(10)">Continue →</button>
+
+    </div>
+</section>
+
+
+<!-- PAGE 10 : FUTURE TOGETHER -->
+<section class="page" id="page10">
+
+    <div class="center-content">
+
+        <p class="eyebrow">A THOUSAND DREAMS</p>
+
+        <h1 class="main-title">Future <i>Together</i></h1>
+
+        <p class="subtitle">A jar full of little promises and dreams ♡</p>
+
+        <div class="jar-container" id="jar-container">
+            <div class="jar-lid"></div>
+            <div class="jar">
+                <div class="jar-paper">♡</div>
+                <div class="jar-paper">♡</div>
+                <div class="jar-paper">♡</div>
+                <div class="jar-heart">♥</div>
+            </div>
+        </div>
+
+        <p class="jar-hint">Tap or shake the jar to reveal a wish</p>
+
+        <div class="glass-card jar-message" id="jar-message">
+            Our future is a story I can't wait to write with you.
+        </div>
+
+        <button class="primary-btn" onclick="goToPage(11)">One last thing →</button>
+
+    </div>
+</section>
+
+
+<!-- PAGE 11 : CLOSING -->
+<section class="page" id="page11">
+
+    <div class="center-content">
+
+        <p class="eyebrow">UNTIL FOREVER</p>
+
+        <div class="closing-heart">♡</div>
+
+        <h1 class="main-title">To My Favorite Person</h1>
+
+        <div class="glass-card closing-card">
+
+            <p>
+                If I could go back to the beginning,
+                knowing everything I know now,
+                I would still choose to meet you.
+            </p>
+
+            <p>
+                I would still choose every conversation,
+                every laugh, every little moment,
+                and even every difficult day.
+            </p>
+
+            <p>
+                Because somehow, all those little things
+                led me to you.
+            </p>
+
+            <p>
+                Thank you for being my favorite chapter,
+                my sweetest unexpected story,
+                and the person I want to keep choosing.
+            </p>
+
+            <h2>Happy First Anniversary, My Love.</h2>
+
+            <h3>And this is only the beginning. ♡</h3>
+
+        </div>
+
+        <p class="closing-footer">Made with all my love, just for you.</p>
+
+        <button class="primary-btn" onclick="goToPage(1)">Replay our story ↺</button>
+
+    </div>
+</section>
+
+
+<script>
+// ==========================================
+// PAGE NAVIGATION
+// ==========================================
+
+let currentPage = 1;
+
+let pageChanging = false;
+function goToPage(number) {
+    const nextPage = document.getElementById("page" + number);
+    const current = document.getElementById("page" + currentPage);
+    if (!nextPage || number === currentPage || pageChanging) return;
+
+    pageChanging = true;
+    if (current) {
+        current.classList.remove("active");
+        current.classList.add("is-leaving");
+    }
+
+    window.setTimeout(() => {
+        document.querySelectorAll(".page").forEach(page => {
+            page.classList.remove("active", "is-leaving");
+        });
+        document.querySelectorAll(".fade-scroll").forEach(el => { el.scrollTop = 0; });
+        const reasons = document.querySelector(".reasons-grid");
+        if (reasons) reasons.scrollTop = 0;
+        nextPage.classList.add("active");
+        currentPage = number;
+        pageChanging = false;
+    }, 420);
+}
+
+
+// ==========================================
+// PAGE 1 : SECRET PIN
+// ==========================================
+
+let enteredPin = "";
+
+const correctPin = "191918";
+
+function updatePinDisplay() {
+    document.getElementById("pin-display").textContent =
+        "•".repeat(enteredPin.length) + "○".repeat(6 - enteredPin.length);
+}
+
+function addPin(number) {
+
+    if (enteredPin.length >= 6) return;
+
+    enteredPin += number;
+
+    updatePinDisplay();
+
+    if (enteredPin.length === 6) {
+        setTimeout(checkPin, 300);
+    }
+}
+
+function clearPin() {
+    enteredPin = "";
+    updatePinDisplay();
+
+    document.getElementById("pin-message").textContent =
+        "Only you know the answer...";
+}
+
+function checkPin() {
+
+    const message = document.getElementById("pin-message");
+
+    if (enteredPin === correctPin) {
+
+        message.textContent = "Welcome, my love ♡";
+
+        message.style.color = "#f5d7a0";
+
+        startBackgroundMusic();
+        setTimeout(() => {
+            goToPage(2);
+        }, 900);
+
+    } else {
+
+        message.textContent = "Oops! Try again, sweetheart ♡";
+
+        message.style.color = "#ffb2c1";
+
+        enteredPin = "";
+
+        updatePinDisplay();
+    }
+}
+
+
+// ==========================================
+// PAGE 2 : GIFT BOX
+// ==========================================
+
+const giftBox = document.getElementById("gift-box");
+const giftScene = document.getElementById("gift-scene");
+
+const openGiftButton = document.getElementById("open-gift");
+const giftNextButton = document.getElementById("gift-next");
+
+let giftOpened = false;
+
+if (openGiftButton) openGiftButton.addEventListener("click", () => {
+
+    if (giftOpened) return;
+
+    giftOpened = true;
+
+    giftBox.classList.add("open");
+    giftScene.classList.add("open");
+
+    openGiftButton.classList.add("hidden");
+
+    // Cahaya muncul setelah box dibuka
+    setTimeout(() => {
+
+        giftNextButton.classList.remove("hidden");
+
+    }, 1800);
+
+});
+
+
+// ==========================================
+// PAGE 3 : OUR STORY
+// ==========================================
+
+// Scroll alami dengan efek fade di bagian atas
+// dan bawah. Bagian yang masuk ke tengah
+// akan terlihat kembali saat di-scroll.
+
+
+// ==========================================
+// PAGE 4 : OUR MEMORIES
+// ==========================================
+
+// Menggunakan efek scroll yang sama dengan
+// halaman Our Story.
+
+
+// ==========================================
+// PAGE 5 : HAPPY ANNIVERSARY
+// ==========================================
+
+const annivMessage = `Happy our first anniversary, sayang.
+
+Hari ini mungkin cumn satu tnggal yg bertmbah di kalender, tpi buat aku, satu tahun ini punya arti yg jauh lbih besar dari sekedar angka. selama satu taun ini aku belajar banyak hal tentang "cinta", tentang sabar memahami seseorang, dan tentang gimana rasanya sayang sma seseorang yg ga selalu bisa ada di smping aku, tapi keberadaan kmu bgtu brrti di hidup aku.
+
+kalau di tanya apa yg paling akuu syukurin di tahun ini, jawaban nyaa "kamu". hubungan kita, obrolan kita, bahkan hal² kecil yg mungkin kmu ga sadar trnyta berrti bngt buat aku. aku ga prnh nyangka orng yg awalnya cmn aku kenal, bisa jdi orng yg paling aku sayang, yg nmanya slu punya tmpat di doa2 aku, dan yg kehadiran nya bisa mengubah bnyk hal di diri aku.
+
+aku tau hubungan kita bukn hubungan yg selalu indah setiap saat. ada jarak, ada waktu yg ga sama, ada keadaan yg kadang ga bisa kita kendaliin. mungkin ada hari² ketika kita lgi sma² cape, wktu keadaan ga sesuai hrapan kita, atau wakttu kita hrus nhan kemauan kita untuk ketemu. tpi di tngah2 semua itu, aku masi disini, dengan perasaan yg sma, bhkan semakin besar dari hari ke hari.
+
+aku ga tau bkal kaya apa perjalnan kita kedepan nya, ga ada yg bisa janjiin kalau smuanya bakal selalu baik² aja, atau klau kita ga akan prnh ada di hal² sulit lagi. tapi aku berharap bgt, waktu nanti ada hari yg ga mudah buat kira, kita ga lupa alasan knpa kita mulai semuanya. aku berharap kita ttep saling milih bukan hnya ktika kita perlu lbih banyak mngerti, mengalah, mendengarkan, dan memperbaiki diri.
+
+aku juga mau kamu tau kalau aku ga cumn mau jadi orang yg kamu sayangin, tapi juga orng yg bisa bikin kamu ngerasa tenang. orng yg bisa kamu crtain bnyak hal, yg bisa dngerin kmu tnpa ngejudge (asal bukn tntng cewe lain), yg ikut seneng wktu kmu bahagia, dan yg selalu dukung kamu untuk jdi versi terbaik dari diri kmu sndri.
+
+thankkyouu karna udh jdi bagian dari hidup aku selama setaun ini, terimakasii untuk segalaa perhatian kamu, kasih sayanh, waktu, usaha, dan banyak hal2 lain nya yg kamu kasih. terimakasii karna udh buat aku ngerasaun banyak hal yg mungkin sbelum nya ga pernah aku rasain. kalau ada hal yg masi kurang dari aku, kalau ada kata2 aku atau sikap aku yg pernah nyakitin kamu, aku minta maaf. kita belajar, tumbuh, dan jadi lebih baik ya untuk kita berdua.
+
+mungkin kata² ini ga cukup untuk gambarin betapa berartinya kmu di hidup aku, tapi aku hrap kamu bisa rasain ketulusan di setiap kata dan kalimatnya. aku sayang sma kmu, bukan cumn untuk hari ini. bukan cuma krna kita lagi ngerayain 1 taun kita, tapi krnaa aku emang ngehargain kmu di dalem hidup aku.
+
+happy one year to us. semoga satu taun ini bukan jdi sesuatu yg cumn kita kenang, tpi jdi awal dri banyak hal baik yg masi nunggu kita, semoga kita bisa terus tumbuh, terus belajar, dan terus nemuin alasan untuk bersyukur krna pernah dan masi sling memiliki tmpat dalam kehidupan masing².
+
+i hope someday, when we look back at this first year. we'll be proud that we made it through, and that we never stopped trying to understand each other.`;
+
+const continueAnniv = document.getElementById("continue-anniv");
+
+const annivPopup = document.getElementById("anniv-popup");
+const annivContent = document.getElementById("anniv-content");
+const annivText = document.getElementById("anniv-text");
+const annivNext = document.getElementById("anniv-next");
+
+let typingStarted = false;
+
+continueAnniv.addEventListener("click", () => {
+
+    if (typingStarted) return;
+
+    typingStarted = true;
+
+    annivPopup.classList.add("hidden");
+    annivContent.classList.remove("hidden");
+
+    let index = 0;
+
+    annivText.textContent = "";
+
+    function typeLetter() {
+
+        if (index < annivMessage.length) {
+
+            annivText.textContent += annivMessage[index];
+
+            index++;
+
+            const scrollContainer = annivText.parentElement;
+
+            scrollContainer.scrollTop =
+                scrollContainer.scrollHeight;
+
+            setTimeout(typeLetter, 28);
+
+        } else {
+
+            // Tombol next hanya muncul setelah
+            // seluruh ucapan selesai ditampilkan.
+
+            annivNext.classList.remove("hidden");
+
+        }
+    }
+
+    typeLetter();
+
+});
+
+
+// ==========================================
+// PAGE 6 : MAP
+// ==========================================
+
+
+// ==========================================
+// PAGE 7 : LOVE LETTER
+// ==========================================
+
+
+// ==========================================
+// PAGE 8 : DIGITAL BOUQUET
+// ==========================================
+
+const flowerMessages = [
+    "Aku akan selalu mendoakan kebahagiaanmu, bahkan dari jarak yang paling jauh. 🌹",
+    "Kamu adalah salah satu hal paling indah yang pernah datang ke hidupku. 🌷",
+    "Terima kasih sudah menjadi rumah bagi cerita-ceritaku. 🌸",
+    "Semoga setiap hari kamu selalu punya alasan untuk tersenyum. 🌼",
+    "Kalau aku bisa memberikan seluruh bunga di dunia, tetap tidak akan cukup untuk menggambarkan betapa berharganya kamu. 💐",
+    "Aku bangga sama semua hal yang sudah kamu lewati sampai hari ini. 🌺",
+    "Semoga hidup selalu memperlakukanmu selembut bunga. 🌻",
+    "Di antara banyak hal indah, kamu tetap jadi favoritku. 🌸"
+];
+
+function flowerMessage(index) {
+
+    const message = document.getElementById("flower-message");
+
+    message.style.opacity = "0";
+
+    setTimeout(() => {
+
+        message.textContent = flowerMessages[index];
+
+        message.style.opacity = "1";
+
+    }, 250);
+
+}
+
+
+// ==========================================
+// PAGE 9 : REASONS I LOVE YOU
+// ==========================================
+
+
+// ==========================================
+// PAGE 10 : FUTURE TOGETHER
+// ==========================================
+
+const futureMessages = [
+
+    "I hope someday, we won't have to count the distance between us anymore.",
+
+    "Semoga suatu hari nanti aku bisa melihat senyummu secara langsung setiap pagi.",
+
+    "I want to travel the world with you and collect thousands of memories together.",
+
+    "Semoga kita selalu punya alasan untuk pulang satu sama lain.",
+
+    "Aku ingin menjadi orang yang tetap kamu pilih, bahkan ketika hidup sedang tidak mudah.",
+
+    "I hope we grow older together, still holding hands and laughing at our silly memories.",
+
+    "Semoga semua doa yang kita panjatkan diam-diam bisa menemukan jalannya untuk menjadi nyata.",
+
+    "One day, I want to look at you and say: we finally made it.",
+
+    "Aku ingin mengenal semua versi dirimu, dari hari ini sampai hari-hari yang belum kita temui.",
+
+    "My favorite future is the one where you're in it. ♡"
+
+];
+
+let currentFutureMessage = -1;
+
+const jarContainer = document.getElementById("jar-container");
+const jarMessage = document.getElementById("jar-message");
+
+function shakeJar() {
+
+    jarContainer.classList.remove("shake");
+
+    void jarContainer.offsetWidth;
+
+    jarContainer.classList.add("shake");
+
+    currentFutureMessage++;
+
+    if (currentFutureMessage >= futureMessages.length) {
+        currentFutureMessage = 0;
+    }
+
+    setTimeout(() => {
+
+        jarMessage.style.opacity = "0";
+
+        setTimeout(() => {
+
+            jarMessage.textContent =
+                futureMessages[currentFutureMessage];
+
+            jarMessage.style.opacity = "1";
+
+        }, 250);
+
+    }, 300);
+
+}
+
+if (jarContainer) jarContainer.addEventListener("click", shakeJar);
+
+// Shake HP juga bisa memunculkan pesan
+let lastShake = 0;
+
+window.addEventListener("devicemotion", (event) => {
+
+    const acc = event.accelerationIncludingGravity;
+
+    if (!acc) return;
+
+    const force =
+        Math.abs(acc.x || 0) +
+        Math.abs(acc.y || 0) +
+        Math.abs(acc.z || 0);
+
+    const now = Date.now();
+
+    if (force > 35 && now - lastShake > 1800) {
+
+        if (currentPage === 10) {
+
+            lastShake = now;
+
+            shakeJar();
+
+        }
+
+    }
+
+});
+
+
+// ==========================================
+// BACKSOUND (tanpa tampilan music player)
+// ==========================================
+
+const music = document.getElementById("bg-music");
+let musicStarted = false;
+
+function startBackgroundMusic() {
+    if (!music || musicStarted) return;
+    music.volume = 0.65;
+    const playback = music.play();
+    if (playback && typeof playback.then === "function") {
+        playback.then(() => { musicStarted = true; })
+            .catch(error => console.log("Browser menahan autoplay backsound:", error));
+    } else {
+        musicStarted = true;
+    }
+}
+
+
+// ==========================================
+// BACKGROUND FLOWERS
+// ==========================================
+
+const flowerBackground =
+    document.getElementById("flower-background");
+
+const flowerSymbols = [
+    "✿", "❀", "❁", "♡", "🌸"
+];
+
+function createFloatingFlower() {
+
+    const flower = document.createElement("span");
+
+    flower.className = "floating-flower";
+
+    flower.textContent =
+        flowerSymbols[
+            Math.floor(Math.random() * flowerSymbols.length)
+        ];
+
+    flower.style.left = Math.random() * 100 + "%";
+
+    flower.style.fontSize =
+        (12 + Math.random() * 17) + "px";
+
+    flower.style.animationDuration =
+        (10 + Math.random() * 12) + "s";
+
+    flowerBackground.appendChild(flower);
+
+    setTimeout(() => {
+        flower.remove();
+    }, 23000);
+
+}
+
+setInterval(createFloatingFlower, 1200);
+
+
+// ==========================================
+// INITIALIZATION
+// ==========================================
+
+updatePinDisplay();
+
+console.log("Our Anniversary Website Ready ♡");
+</script>
+
+</body>
+</html>
